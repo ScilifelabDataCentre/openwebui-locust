@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 from locust import events
 from locust.html import get_html_report
@@ -35,11 +34,11 @@ def write_locust_html_report(
     *,
     environment,
     report_prefix: str,
-    model: Optional[str] = None,
+    model: str | None = None,
     reports_dir: str = "reports",
-    timestamp: Optional[str] = None,
+    timestamp: str | None = None,
     enabled: bool = True,
-) -> Optional[str]:
+) -> str | None:
     """
     Create a Locust HTML report and write it to disk.
 
