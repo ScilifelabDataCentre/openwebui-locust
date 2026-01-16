@@ -12,6 +12,7 @@ warnings.filterwarnings("ignore")
 
 class VerifyLocustUser(HttpUser):
     """The main purpose of this test user is to verify the setup of the Locust test framework."""
+
     wait_time = between(1, 2)
 
     @task

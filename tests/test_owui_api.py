@@ -1,11 +1,10 @@
 """Locust test file to test Open WebUI."""
 
-import os
-from dotenv import load_dotenv
-
 import logging
+import os
 import warnings
 
+from dotenv import load_dotenv
 from locust import HttpUser, between, events, tag, task
 
 import common.cli_args  # noqa: F401  (registers common args)
@@ -36,20 +35,18 @@ def on_test_stop(environment, **kwargs):
 
 
 class ApiClientUser(HttpUser):
-    """The main purpose of this test user is to test the API endpoints.
-    """
+    """The main purpose of this test user is to test the API endpoints."""
 
     wait_time = between(2, 4)
 
-    @tag('api', 'health')
+    @tag("api", "health")
     @task()
     def get_health(self):
         self.client.get("/health")
 
-    @tag('api')
+    @tag("api")
     @task()
     def get_models_list(self):
-
         bearer_token = os.getenv("WEBUI_TOKEN")
 
         headers = {
@@ -62,7 +59,6 @@ class ApiClientUser(HttpUser):
                 response.success()
             else:
                 response.failure(f"Failed: {response.status_code}")
-
 
     def on_start(self):
         self.client.verify = False  # Don't to check if certificate is valid

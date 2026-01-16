@@ -1,6 +1,5 @@
 """Locust test file to test Open WebUI."""
 
-import os
 import logging
 import warnings
 
@@ -31,24 +30,22 @@ def on_test_stop(environment, **kwargs):
         print("[locust] Report creation disabled")
 
 
-
 class WebUser(HttpUser):
-    """The main purpose of this test user is to test the web pages.
-    """
+    """The main purpose of this test user is to test the web pages."""
 
     wait_time = between(1, 2)
 
-    @tag('web')
+    @tag("web")
     @task(4)
     def browse_homepage(self):
         self.client.get("/")
 
-    @tag('web')
+    @tag("web")
     @task
     def browse_workspace_models(self):
         self.client.get("/workspace/models")
 
-    @tag('web')
+    @tag("web")
     @task
     def browse_notes(self):
         self.client.get("/notes")

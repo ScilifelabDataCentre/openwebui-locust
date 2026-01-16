@@ -64,9 +64,17 @@ Run this test with 2 users for 1 minute.
 locust -f ./tests/test_owui_api.py --users 2 --run-time 1m
 ```
 
-
 ### Verify setup of Locust
 
 ```bash
 locust --headless -f ./tests/test_verify_setup.py --users 1 --run-time 10s
+```
+
+## Development
+
+Install and use ruff
+```bash
+python -m pip install -U ruff
+ruff check .
+ruff format --check .
 ```

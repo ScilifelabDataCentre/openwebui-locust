@@ -1,5 +1,6 @@
 from locust import events
 
+
 def _has_option(parser, option_string: str) -> bool:
     return any(option_string in action.option_strings for action in parser._actions)
 
