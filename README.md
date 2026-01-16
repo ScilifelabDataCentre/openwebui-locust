@@ -30,6 +30,40 @@ on the command line. For example, to override the log level settings use --logle
 
     locust --headless -f ./tests/test_verify_setup.py --loglevel debug
 
+### Running the tests
+
+The majority of the tests in this project are designed to be executed using the Locust UI. To use, execute the provided locust command in a terminal and then open the Locust UI in a browser.
+
+Open http://localhost:8089
+
+### Capturing test results
+
+Each of the test cases (test files) will generate an HTML report file upon completion. Reports can be disabled in the UI.
+- The report files are saved in the ./reports/ directory.
+- There is one report filename per test file.
+- The HTML reports are uniquely saved with a timestamp.
+
+To also capture test result stats in csv files, append a command line argument and name the filename prefix, e.g.:
+```bash
+--csv ./stats/test_api
+```
+
+### Run web tests
+
+Run this test with 10 users for 1 minute.
+
+```bash
+locust -f ./tests/test_owui_web.py --users 10 --run-time 1m
+```
+
+### Run API tests
+
+Run this test with 2 users for 1 minute.
+
+```bash
+locust -f ./tests/test_owui_api.py --users 2 --run-time 1m
+```
+
 
 ### Verify setup of Locust
 
