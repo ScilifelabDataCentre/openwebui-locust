@@ -41,7 +41,7 @@ class BasicModelUser(HttpUser):
     Use the tags filter to test one model at a time.
     """
 
-    wait_time = between(2, 4)
+    wait_time = between(3, 4)
 
     # TODO: also consider seed, context length, etc
     temperature = os.getenv("DEFAULT_TEMPERATURE")

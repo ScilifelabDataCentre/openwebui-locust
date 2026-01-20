@@ -76,18 +76,19 @@ locust -f ./tests/test_llm_basic.py --users 1 --run-time 1m --loglevel debug
 
 Parts of these tests are based on the [Biochatter project](https://github.com/biocypher/biochatter/)
 
-Run this test with 2 users for 1 minute.
+Run this test with varying amounts of users for 3 minutes.
+For example, to run with 2 concurrent users:
 ```bash
-locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 1m
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m
 ```
 
 To run a selection of the test tasks, you can filter by tag(s), e.g.
 ```bash
-locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 1m --tags bool
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m --tags bool
 ```
 or exclude tag(s), e.g.
 ```bash
-locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 1m --exclude-tags bool
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m --exclude-tags bool
 ```
 
 ### Verify setup of Locust

@@ -37,7 +37,7 @@ def on_test_stop(environment, **kwargs):
 class ApiClientUser(HttpUser):
     """The main purpose of this test user is to test the API endpoints."""
 
-    wait_time = between(2, 4)
+    wait_time = between(3, 4)
 
     @tag("api", "health")
     @task()
