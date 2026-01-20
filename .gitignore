@@ -115,6 +115,9 @@ celerybeat.pid
 # Cython debug symbols
 cython_debug/
 
+# VSCode configurations
+.vscode
+
 # Environments
 .env
 .venv
@@ -132,3 +135,6 @@ stats/*
 
 # Temp resources
 _resources
+
+# Local only files
+.local-only/

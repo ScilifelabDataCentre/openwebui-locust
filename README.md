@@ -64,10 +64,37 @@ Run this test with 2 users for 1 minute.
 locust -f ./tests/test_owui_api.py --users 2 --run-time 1m
 ```
 
+### Run the basic LLM chat tests
+
+Run this test with 1 user for 1 minute.
+
+```bash
+locust -f ./tests/test_llm_basic.py --users 1 --run-time 1m --loglevel debug
+```
+
+### Run the Biochatterbasic LLM chat tests
+
+Parts of these tests are based on the [Biochatter project](https://github.com/biocypher/biochatter/)
+
+Run this test with varying amounts of users for 3 minutes.
+For example, to run with 2 concurrent users:
+```bash
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m
+```
+
+To run a selection of the test tasks, you can filter by tag(s), e.g.
+```bash
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m --tags bool
+```
+or exclude tag(s), e.g.
+```bash
+locust -f ./tests/test_llm_biochatter_med_exam.py --users 2 --run-time 3m --exclude-tags bool
+```
+
 ### Verify setup of Locust
 
 ```bash
-locust --headless -f ./tests/test_verify_setup.py --users 1 --run-time 10s
+locust --headless -f ./tests/test_verify_setup.py --users 1 --run-time 10s --loglevel debug
 ```
 
 ## Development
